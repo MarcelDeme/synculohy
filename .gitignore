@@ -1,0 +1,14 @@
+# Flutter build a cache
+/build
+/.dart_tool
+.packages
+pubspec.lock
+
+# Firebase config - NESMIE ísť na GitHub
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+lib/firebase_options.dart
+
+# Firebase / IDE metadata
+.firebase/
+.metadata

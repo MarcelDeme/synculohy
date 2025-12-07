@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>SyncÚlohy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+            color: #d1d5db;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .wave-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, rgba(255, 255, 255, 0.1), transparent);
+            animation: waveAnimation 15s ease-in-out infinite alternate;
+        }
+        .wave.wave2 {
+            height: 120px;
+            animation-duration: 20s;
+            animation-delay: -5s;
+            background: linear-gradient(to top, rgba(255, 255, 255, 0.05), transparent);
+        }
+        .wave.wave3 {
+            height: 150px;
+            animation-duration: 25s;
+            animation-delay: -10s;
+            background: linear-gradient(to top, rgba(255, 255, 255, 0.03), transparent);
+        }
+        @keyframes waveAnimation {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(50%); }
+        }
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1;
+        }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #f3f4f6;
+            margin-bottom: 0.5rem;
+        }
+        .slogan {
+            font-size: 1rem;
+            font-style: italic;
+            color: #9ca3af;
+            margin-bottom: 1.5rem;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .user-profile img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid #60a5fa;
+        }
+        .user-profile p {
+            font-weight: bold;
+            color: #f3f4f6;
+        }
+        #auth-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        #login-button, #logout-button {
+            padding: 0.75rem 1.5rem;
+            background-color: #3b82f6;
+            color: white;
+            border-radius: 0.75rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        #login-button:hover, #logout-button:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+        #task-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        #task-input {
+            flex-grow: 1;
+            padding: 0.75rem 1rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            border-radius: 0.75rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        #task-input:focus {
+            border-color: #60a5fa;
+        }
+        #task-form button {
+            padding: 0.75rem 1.5rem;
+            background-color: #3b82f6;
+            color: white;
+            border-radius: 0.75rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        #task-form button:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+        #task-list {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+        .task-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            margin-bottom: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .task-item:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+        .task-text {
+            flex-grow: 1;
+            margin-right: 1rem;
+            color: #f3f4f6;
+        }
+        .task-meta {
+            font-size: 0.75rem;
+            color: #9ca3af;
+            white-space: nowrap;
+        }
+        .delete-btn {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-left: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .delete-btn:hover {
+            background-color: #dc2626;
+        }
+        #message-box {
+            background-color: #e5e7eb;
+            color: #4b5563;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- Dôležité: Tu je správne ID klienta, ktoré ste našli. -->
+  <meta name="google-signin-client_id" content="432371409501-muhum2gegc9pk3h17hgtq62uksjv5jof.apps.googleusercontent.com">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="synculohy">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>synculohy</title>
+  <link rel="manifest" href="manifest.json">
+
+    <div class="wave-container">
+        <div class="wave"></div>
+        <div class="wave wave2"></div>
+        <div class="wave wave3"></div>
+    </div>
+
+    <div class="container">
+        <h1 class="text-3xl font-bold mb-2">SyncÚlohy</h1>
+        <p class="slogan">Nezabúdaj na to, čo je dôležité.</p>
+
+        <div id="user-info" class="user-profile hidden">
+            <img id="user-photo" src="" alt="Používateľská fotka" onerror="this.src='https://placehold.co/48x48/CCCCCC/FFFFFF?text=User'">
+            <p id="user-name"></p>
+        </div>
+
+        <div id="auth-buttons">
+            <button id="login-button">Prihlásiť sa cez Google</button>
+            <button id="logout-button" class="hidden">Odhlásiť sa</button>
+        </div>
+
+        <div id="message-box" class="hidden"></div>
+        
+        <div id="app-content" class="hidden">
+            <form id="task-form">
+                <input type="text" id="task-input" placeholder="Nová úloha..." required>
+                <button type="submit">Pridať</button>
+            </form>
+
+            <ul id="task-list">
+                <!-- Úlohy sa pridajú dynamicky pomocou JavaScriptu -->
+            </ul>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, orderBy, query, deleteDoc, doc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-firestore.js";
+
+        // Firebase konfigurácia
+        const firebaseConfig = {
+            apiKey: "AIzaSyBmfJzSb6e1HAES3kpEyCEfvlj30uRQy9Y",
+            authDomain: "synculohy.firebaseapp.com",
+            projectId: "synculohy",
+            storageBucket: "synculohy.firebasestorage.app",
+            messagingSenderId: "432371409501",
+            appId: "1:432371409501:web:e89d79c9c4699d74c5a3b4"
+        };
+
+        // Inicializácia Firebase aplikácie a služieb
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+
+        // Referencie na HTML elementy
+        const loginButton = document.getElementById('login-button');
+        const logoutButton = document.getElementById('logout-button');
+        const userInfoDiv = document.getElementById('user-info');
+        const userPhoto = document.getElementById('user-photo');
+        const userName = document.getElementById('user-name');
+        const appContentDiv = document.getElementById('app-content');
+        const taskForm = document.getElementById('task-form');
+        const taskInput = document.getElementById('task-input');
+        const taskList = document.getElementById('task-list');
+        const messageBox = document.getElementById('message-box');
+        const authButtonsDiv = document.getElementById('auth-buttons');
+
+        // Funkcia na zobrazenie správy
+        function showMessage(message, duration = 3000) {
+            messageBox.textContent = message;
+            messageBox.classList.remove('hidden');
+            setTimeout(() => {
+                messageBox.classList.add('hidden');
+            }, duration);
+        }
+
+        // Funkcia na prihlásenie cez Google
+        async function signInWithGoogle() {
+            try {
+                await signInWithPopup(auth, provider);
+            } catch (error) {
+                console.error("Chyba pri prihlasovaní cez Google:", error);
+                showMessage("Chyba pri prihlasovaní.");
+            }
+        }
+
+        // Funkcia na odhlásenie
+        async function signOutUser() {
+            try {
+                await signOut(auth);
+            } catch (error) {
+                console.error("Chyba pri odhlasovaní:", error);
+                showMessage("Chyba pri odhlasovaní.");
+            }
+        }
+
+        // Počúvať zmeny stavu prihlásenia
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                console.log("Používateľ prihlásený. ID:", user.uid);
+                
+                userInfoDiv.classList.remove('hidden');
+                userPhoto.src = user.photoURL || 'https://placehold.co/48x48/CCCCCC/FFFFFF?text=User';
+                userName.textContent = user.displayName || 'Anonymný používateľ';
+                
+                appContentDiv.classList.remove('hidden');
+                authButtonsDiv.classList.add('hidden');
+                logoutButton.classList.remove('hidden');
+
+                setupListeners(user.uid);
+            } else {
+                console.log("Používateľ odhlásený.");
+                
+                userInfoDiv.classList.add('hidden');
+                appContentDiv.classList.add('hidden');
+                authButtonsDiv.classList.remove('hidden');
+                logoutButton.classList.add('hidden');
+            }
+        });
+
+        // Počúvať kliknutia na tlačidlá
+        loginButton.addEventListener('click', signInWithGoogle);
+        logoutButton.addEventListener('click', signOutUser);
+
+        function setupListeners(userId) {
+            const tasksCollection = collection(db, 'users', userId, 'tasks');
+
+            // Pridanie novej úlohy
+            taskForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const taskText = taskInput.value.trim();
+                
+                if (taskText !== '') {
+                    try {
+                        await addDoc(tasksCollection, {
+                            text: taskText,
+                            completed: false,
+                            createdAt: serverTimestamp()
+                        });
+                        console.log("Úloha úspešne pridaná!");
+                        showMessage("Úloha úspešne pridaná!");
+                        taskInput.value = '';
+                    } catch (error) {
+                        console.error("Chyba pri pridávaní úlohy: ", error);
+                        showMessage("Chyba pri pridávaní úlohy.");
+                    }
+                }
+            });
+
+            // Počúvať zmeny v kolekcii v reálnom čase
+            const q = query(tasksCollection, orderBy('completed', 'asc'), orderBy('createdAt', 'desc'));
+            onSnapshot(q, (querySnapshot) => {
+                taskList.innerHTML = '';
+                querySnapshot.forEach((taskDoc) => { 
+                    const task = taskDoc.data();
+                    const taskId = taskDoc.id;
+
+                    const li = document.createElement('li');
+                    li.classList.add('task-item');
+                    if (task.completed) {
+                        li.classList.add('completed');
+                    }
+
+                    const taskText = document.createElement('span');
+                    taskText.classList.add('task-text');
+                    taskText.textContent = task.text;
+                    li.appendChild(taskText);
+
+                    // Meta informácie (dátum)
+                    const taskMeta = document.createElement('span');
+                    taskMeta.classList.add('task-meta');
+                    if (task.createdAt) {
+                        const date = task.createdAt.toDate();
+                        taskMeta.textContent = date.toLocaleDateString('sk-SK', {
+                            day: '2-digit',
+                            month: '2-digit',
+                            year: 'numeric'
+                        }) + ' ' + date.toLocaleTimeString('sk-SK', {
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        });
+                    }
+                    li.appendChild(taskMeta);
+
+                    // Tlačidlo na vymazanie
+                    const deleteButton = document.createElement('button');
+                    deleteButton.textContent = 'Vymazať';
+                    deleteButton.classList.add('delete-btn');
+                    deleteButton.addEventListener('click', async (e) => {
+                        e.stopPropagation();
+                        const taskRef = doc(db, 'users', userId, 'tasks', taskId);
+                        try {
+                            await deleteDoc(taskRef);
+                            console.log("Úloha úspešne vymazaná!");
+                            showMessage("Úloha úspešne vymazaná!");
+                        } catch (error) {
+                            console.error("Chyba pri vymazávaní úlohy: ", error);
+                            showMessage("Chyba pri vymazávaní úlohy.");
+                        }
+                    });
+                    li.appendChild(deleteButton);
+                    
+                    // Prepnúť stav dokončenia po kliknutí
+                    li.addEventListener('click', async () => {
+                        const taskRef = doc(db, 'users', userId, 'tasks', taskId);
+                        try {
+                            await updateDoc(taskRef, {
+                                completed: !task.completed
+                            });
+                        } catch (error) {
+                            console.error("Chyba pri aktualizácii stavu: ", error);
+                            showMessage("Chyba pri aktualizácii stavu úlohy.");
+                        }
+                    });
+
+                    taskList.appendChild(li);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
